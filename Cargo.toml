@@ -1,0 +1,24 @@
+[package]
+name = "cli-cat"
+version = "0.1.0"
+edition = "2024"
+description = "File concatenation and standard stream utility"
+license = "MIT"
+repository = "https://github.com/jmjlabs/cli-cat"
+
+[[bin]]
+name = "cli-cat"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.14"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
